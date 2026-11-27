@@ -32,17 +32,17 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0b0c10]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1600px]">
         {/* Brand + primary links */}
-        <div className="flex items-center gap-6">
+        <div className="flex min-w-0 items-center gap-4 lg:gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-base font-bold tracking-tight text-white"
+            className="flex min-w-0 items-center gap-2 text-sm font-bold tracking-tight text-white sm:gap-2.5 sm:text-base"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFD000] text-sm font-black text-zinc-950 shadow-sm">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFD000] text-xs font-black text-zinc-950 shadow-sm sm:text-sm">
               FR
             </span>
-            <span>Fiverr Rewriter</span>
+            <span className="truncate">Fiverr Rewriter</span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">

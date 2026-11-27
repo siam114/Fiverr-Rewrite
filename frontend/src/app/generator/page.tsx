@@ -95,7 +95,7 @@ export default function GeneratorPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
       <div className="mb-6">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-medium text-purple-300">
           <Wand2 className="h-3.5 w-3.5" />
@@ -140,8 +140,8 @@ export default function GeneratorPage() {
       </section>
 
       {/* Builder + Preview */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111318] p-5 lg:col-span-6">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="min-w-0 space-y-4 rounded-2xl border border-white/[0.08] bg-[#111318] p-4 sm:p-5 lg:col-span-6">
           <div>
             <label
               htmlFor="generator-prompt"
@@ -233,8 +233,8 @@ export default function GeneratorPage() {
         </div>
 
         {/* Preview Panel */}
-        <div className="flex flex-col rounded-2xl border border-white/[0.08] bg-[#111318] lg:col-span-6">
-          <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-3.5">
+        <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111318] lg:col-span-6">
+          <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3 sm:px-5 sm:py-3.5">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-purple-400" />
               <h2 className="text-sm font-semibold text-white">
@@ -257,11 +257,11 @@ export default function GeneratorPage() {
             </button>
           </div>
 
-          <div className="flex flex-1 flex-col p-5">
+          <div className="flex min-h-[180px] flex-1 flex-col p-4 sm:min-h-[240px] sm:p-5">
             {isGenerating ? (
               <LoadingSkeleton lines={6} />
             ) : generated ? (
-              <div className="whitespace-pre-wrap text-sm leading-relaxed text-zinc-100">
+              <div className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-relaxed text-zinc-100">
                 {generated}
               </div>
             ) : (

@@ -115,10 +115,10 @@ export default function AdvancedModePage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
         {/* Reusable Sidebar */}
-        <div className="lg:col-span-3">
+        <div className="min-w-0 lg:col-span-3">
           <Sidebar
             title="Workspace Modes"
             subtitle="Switch between quick and precision tools"
@@ -128,7 +128,7 @@ export default function AdvancedModePage() {
         </div>
 
         {/* Main Advanced Editor */}
-        <div className="space-y-5 lg:col-span-9">
+        <div className="min-w-0 space-y-5 lg:col-span-9">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-medium text-purple-300">
               <Sliders className="h-3.5 w-3.5" />
@@ -137,7 +137,7 @@ export default function AdvancedModePage() {
             <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Advanced Rewrite Mode
             </h1>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
               Fine-tune formality, sentence length, grammar correction, and
               custom instructions for high-stakes Fiverr negotiations.
             </p>
@@ -149,18 +149,19 @@ export default function AdvancedModePage() {
               onChange={setOriginal}
               language={language}
               onLanguageChange={setLanguage}
-              minHeightClass="min-h-[210px]"
+              minHeightClass="min-h-[160px] sm:min-h-[200px]"
             />
 
             <RewriteResultPanel
               value={rewritten}
               isLoading={isGenerating}
+              canRegenerate
               onRegenerate={() => {
                 const next = variant + 1;
                 setVariant(next);
                 runAdvancedRewrite(next);
               }}
-              minHeightClass="min-h-[210px]"
+              minHeightClass="min-h-[160px] sm:min-h-[200px]"
             />
           </div>
 
@@ -279,7 +280,7 @@ export default function AdvancedModePage() {
                   setVariant(0);
                   runAdvancedRewrite(0);
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFD000] px-6 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-[#f5c800] disabled:opacity-70"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFD000] px-6 py-2.5 text-xs font-bold text-zinc-950 transition hover:bg-[#f5c800] disabled:opacity-70 sm:w-auto"
               >
                 {isGenerating ? (
                   <>

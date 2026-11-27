@@ -34,11 +34,11 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "flex flex-col rounded-2xl border border-white/[0.08] bg-[#111318] p-4",
+        "flex flex-col rounded-2xl border border-white/[0.08] bg-[#111318] p-3 sm:p-4",
         className,
       )}
     >
-      <div className="border-b border-white/[0.07] pb-3">
+      <div className="hidden border-b border-white/[0.07] pb-3 lg:block">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
           {title}
         </h2>
@@ -47,23 +47,23 @@ export function Sidebar({
         )}
       </div>
 
-      <nav className="mt-3 flex flex-col gap-1">
+      <nav className="flex flex-row gap-1.5 overflow-x-auto pb-1 lg:mt-3 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive =
             item.active ?? (item.href ? pathname === item.href : false);
 
           const classes = cn(
-            "flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition",
+            "flex shrink-0 items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition lg:w-full",
             isActive
-              ? "bg-[#FFD000]/12 text-[#FFD000] border border-[#FFD000]/25"
-              : "text-zinc-300 hover:bg-white/[0.05] hover:text-white border border-transparent",
+              ? "border border-[#FFD000]/25 bg-[#FFD000]/12 text-[#FFD000]"
+              : "border border-transparent text-zinc-300 hover:bg-white/[0.05] hover:text-white",
           );
 
           if (item.href) {
             return (
               <Link key={item.label} href={item.href} className={classes}>
-                <span className="flex items-center gap-2.5">
+                <span className="flex items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0" />
                   <span>{item.label}</span>
                 </span>
@@ -81,9 +81,9 @@ export function Sidebar({
               key={item.label}
               type="button"
               onClick={item.onClick}
-              className={cn(classes, "w-full text-left")}
+              className={cn(classes, "text-left")}
             >
-              <span className="flex items-center gap-2.5">
+              <span className="flex items-center gap-2">
                 <Icon className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
               </span>
@@ -98,7 +98,7 @@ export function Sidebar({
       </nav>
 
       {footerNote && (
-        <div className="mt-auto pt-4">
+        <div className="mt-auto hidden pt-4 lg:block">
           <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-[11px] leading-relaxed text-zinc-400">
             {footerNote}
           </div>

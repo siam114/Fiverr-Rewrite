@@ -55,7 +55,7 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -187,20 +187,20 @@ export default function HistoryPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div className="rounded-xl bg-[#0c0e13] p-3">
+              <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
+                <div className="min-w-0 rounded-xl bg-[#0c0e13] p-3">
                   <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     Original
                   </span>
-                  <p className="line-clamp-3 text-xs leading-relaxed text-zinc-400">
+                  <p className="line-clamp-3 break-words [overflow-wrap:anywhere] text-xs leading-relaxed text-zinc-400">
                     {item.original}
                   </p>
                 </div>
-                <div className="rounded-xl border border-purple-500/15 bg-[#0f1118] p-3">
+                <div className="min-w-0 rounded-xl border border-purple-500/15 bg-[#0f1118] p-3">
                   <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-purple-300">
                     Rewritten
                   </span>
-                  <p className="line-clamp-3 whitespace-pre-wrap text-xs leading-relaxed text-zinc-100">
+                  <p className="line-clamp-3 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-relaxed text-zinc-100">
                     {item.rewritten}
                   </p>
                 </div>

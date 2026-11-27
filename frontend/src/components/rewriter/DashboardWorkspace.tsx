@@ -243,18 +243,18 @@ export function DashboardWorkspace() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
       {/* Hero Section */}
-      <section className="mb-6 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <section className="mb-5 flex flex-col justify-between gap-4 sm:mb-6 lg:flex-row lg:items-end lg:gap-5">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD000]/30 bg-[#FFD000]/10 px-3 py-1 text-xs font-medium text-[#FFD000]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD000]/30 bg-[#FFD000]/10 px-3 py-1 text-[11px] font-medium text-[#FFD000] sm:text-xs">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Fiverr Restricted Word Checker</span>
           </div>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
             Rewrite Fiverr Messages Without Risk
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm lg:text-base">
             Paste your client SMS on the left. Restricted words like{" "}
             <span className="text-zinc-200">payment</span>,{" "}
             <span className="text-zinc-200">email</span>, or{" "}
@@ -265,12 +265,12 @@ export function DashboardWorkspace() {
         </div>
 
         {/* Compact Quick Actions */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={() => setLiveCheck((prev) => !prev)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition",
+              "inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition sm:justify-start",
               liveCheck
                 ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-300"
                 : "border-white/[0.09] bg-[#14161d] text-zinc-300",
@@ -288,7 +288,7 @@ export function DashboardWorkspace() {
           <button
             type="button"
             onClick={() => setBulkModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-[#FFD000]/40 hover:text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-[#FFD000]/40 hover:text-white sm:justify-start"
           >
             <Layers className="h-3.5 w-3.5 text-[#FFD000]" />
             <span>Bulk Check</span>
@@ -296,7 +296,7 @@ export function DashboardWorkspace() {
 
           <Link
             href="/advanced"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-purple-400/40 hover:text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-purple-400/40 hover:text-white sm:justify-start"
           >
             <Sliders className="h-3.5 w-3.5 text-purple-400" />
             <span>Advanced Mode</span>
@@ -304,7 +304,7 @@ export function DashboardWorkspace() {
 
           <Link
             href="/generator"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-purple-400/40 hover:text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-purple-400/40 hover:text-white sm:justify-start"
           >
             <Wand2 className="h-3.5 w-3.5 text-purple-400" />
             <span>AI Generator</span>
@@ -313,7 +313,7 @@ export function DashboardWorkspace() {
           <button
             type="button"
             onClick={handleClearAll}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-rose-500/35 hover:text-rose-300"
+            className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#14161d] px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-rose-500/35 hover:text-rose-300 sm:col-span-1 sm:justify-start"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span>Clear All</span>
@@ -442,8 +442,8 @@ export function DashboardWorkspace() {
       </div>
 
       {/* Checker Rules & Quick Custom Word Manager */}
-      <section className="mb-5 rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
-        <div className="flex flex-col justify-between gap-4 border-b border-white/[0.07] pb-4 lg:flex-row lg:items-center">
+      <section className="mb-5 rounded-2xl border border-white/[0.08] bg-[#111318] p-4 sm:p-5">
+        <div className="flex flex-col justify-between gap-3 border-b border-white/[0.07] pb-4 lg:flex-row lg:items-center lg:gap-4">
           <div>
             <h2 className="text-sm font-semibold text-white">
               Restricted Word Rules &amp; Quick Add
@@ -463,7 +463,7 @@ export function DashboardWorkspace() {
                   setSettings((prev) => ({ ...prev, maskStyle: fmt.value }))
                 }
                 className={cn(
-                  "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition",
+                  "rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition sm:text-xs",
                   settings.maskStyle === fmt.value
                     ? "border-[#FFD000]/60 bg-[#FFD000]/15 text-[#FFD000]"
                     : "border-white/[0.08] bg-[#161820] text-zinc-300 hover:border-white/20",
@@ -486,7 +486,7 @@ export function DashboardWorkspace() {
                   type="button"
                   onClick={() => toggleCategory(cat.id)}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition",
+                    "inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition sm:px-3",
                     active
                       ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-300"
                       : "border-white/[0.08] bg-[#161820] text-zinc-400 hover:text-zinc-200",
@@ -494,7 +494,7 @@ export function DashboardWorkspace() {
                 >
                   <span
                     className={cn(
-                      "h-1.5 w-1.5 rounded-full",
+                      "h-1.5 w-1.5 shrink-0 rounded-full",
                       active ? "bg-emerald-400" : "bg-zinc-600",
                     )}
                   />
@@ -507,18 +507,18 @@ export function DashboardWorkspace() {
           {/* Inline Add Custom Word */}
           <form
             onSubmit={handleQuickAddWord}
-            className="flex items-center gap-2 lg:col-span-5"
+            className="flex min-w-0 items-center gap-2 lg:col-span-5"
           >
             <input
               type="text"
               value={quickWord}
               onChange={(e) => setQuickWord(e.target.value)}
-              placeholder="Add custom restricted word (e.g. upwork)..."
-              className="flex-1 rounded-lg border border-white/[0.09] bg-[#0b0d11] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFD000]/60 focus:outline-none"
+              placeholder="Add custom word (e.g. upwork)..."
+              className="min-w-0 flex-1 rounded-lg border border-white/[0.09] bg-[#0b0d11] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFD000]/60 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-lg bg-[#FFD000] px-3.5 py-2 text-xs font-bold text-zinc-950 transition hover:bg-[#f5c800]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#FFD000] px-3.5 py-2 text-xs font-bold text-zinc-950 transition hover:bg-[#f5c800]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add</span>

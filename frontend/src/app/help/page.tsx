@@ -23,9 +23,9 @@ export default function HelpCenterPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-3">
+    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="min-w-0 lg:col-span-3">
           <Sidebar
             title="Help Center"
             subtitle="Guides for safer, higher-converting Fiverr replies"
@@ -34,7 +34,7 @@ export default function HelpCenterPage() {
           />
         </div>
 
-        <div className="space-y-6 lg:col-span-9">
+        <div className="min-w-0 space-y-6 lg:col-span-9">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-medium text-purple-300">
               <Sparkles className="h-3.5 w-3.5" />
