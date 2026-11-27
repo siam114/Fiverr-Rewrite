@@ -147,17 +147,17 @@ function ShellFrame({ children }: { children: ReactNode }) {
           : "theme-dark bg-[#08090c] text-zinc-100",
       )}
     >
-      {/* Subtle ambient SaaS background glow */}
+      {/* Subtle full-width ambient SaaS background glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[420px] overflow-hidden"
+        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px] w-full overflow-hidden"
       >
         <div
           className={cn(
-            "mx-auto h-full max-w-6xl",
+            "h-full w-full",
             theme === "light"
-              ? "bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.08),transparent_55%),radial-gradient(ellipse_at_top_right,rgba(255,208,0,0.12),transparent_50%)]"
-              : "bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.11),transparent_55%),radial-gradient(ellipse_at_top_right,rgba(255,208,0,0.08),transparent_50%)]",
+              ? "bg-[radial-gradient(55%_75%_at_18%_0%,rgba(168,85,247,0.08),transparent_70%),radial-gradient(55%_75%_at_82%_0%,rgba(255,208,0,0.11),transparent_70%)]"
+              : "bg-[radial-gradient(55%_75%_at_18%_0%,rgba(168,85,247,0.12),transparent_70%),radial-gradient(55%_75%_at_82%_0%,rgba(255,208,0,0.08),transparent_70%)]",
           )}
         />
       </div>

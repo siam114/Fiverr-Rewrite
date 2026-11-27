@@ -265,7 +265,7 @@ export function DashboardWorkspace() {
         </div>
 
         {/* Compact Quick Actions */}
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:shrink-0 xl:flex-nowrap">
           <button
             type="button"
             onClick={() => setLiveCheck((prev) => !prev)}
