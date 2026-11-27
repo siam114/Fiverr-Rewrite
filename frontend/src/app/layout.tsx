@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,23 +15,21 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Fiverr Rewrite — Freelance Services Marketplace",
-    template: "%s | Fiverr Rewrite",
+    default: "Fiverr Rewriter — Restricted Word Checker & Safe Message Converter",
+    template: "%s | Fiverr Rewriter",
   },
   description:
-    "Find vetted freelance talent for web development, UI/UX design, AI automation, and growth marketing.",
+    "Detect and convert Fiverr restricted words (like payment to pay'ment) so you can copy and reply safely to clients.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white text-slate-900">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="min-h-full bg-[#08090c] text-zinc-100">
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

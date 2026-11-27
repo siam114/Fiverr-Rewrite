@@ -1,149 +1,242 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import { Search, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import {
+  Bell,
+  History,
+  HelpCircle,
+  LayoutDashboard,
+  Menu,
+  Moon,
+  Settings,
+  Sliders,
+  Sparkles,
+  Sun,
+  X,
+} from "lucide-react";
+import { DropdownMenu } from "@/components/ui/DropdownMenu";
+import { useRewriter } from "@/context/RewriterContext";
+import { cn } from "@/lib/utils";
 
-const NAV_CATEGORIES = [
-  { label: "Programming & Tech", href: "/explore?category=programming-tech" },
-  { label: "Graphics & Design", href: "/explore?category=graphics-design" },
-  { label: "AI Services", href: "/explore?category=ai-services" },
-  { label: "Digital Marketing", href: "/explore?category=digital-marketing" },
-  { label: "Writing & Translation", href: "/explore?category=writing-translation" },
+const NAV_LINKS = [
+  { label: "Dashboard", href: "/", icon: LayoutDashboard },
+  { label: "AI Text Generator", href: "/generator", icon: Sparkles },
+  { label: "History", href: "/history", icon: History },
+  { label: "Help Center", href: "/help", icon: HelpCircle },
 ];
 
 export function Navbar() {
-  const router = useRouter();
-  const [query, setQuery] = useState("");
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  function handleSearch(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const trimmed = query.trim();
-    router.push(trimmed ? `/explore?q=${encodeURIComponent(trimmed)}` : "/explore");
-    setMobileOpen(false);
-  }
+  const {
+    notifications,
+    unreadCount,
+    markAllNotificationsRead,
+    setSettingsOpen,
+    pushToast,
+    theme,
+    setTheme,
+  } = useRewriter();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0b0c10]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Brand + primary links */}
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex items-center gap-1.5 text-2xl font-extrabold tracking-tight text-slate-900"
+            className="flex items-center gap-2.5 text-base font-bold tracking-tight text-white"
           >
-            <span>fiverr</span>
-            <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFD000] text-sm font-black text-zinc-950 shadow-sm">
+              FR
+            </span>
+            <span>Fiverr Rewriter</span>
           </Link>
 
-          <form
-            onSubmit={handleSearch}
-            className="hidden w-72 items-center overflow-hidden rounded-md border border-slate-300 bg-white focus-within:border-slate-900 md:flex lg:w-96"
-          >
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="What service are you looking for today?"
-              className="w-full px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Search services"
-              className="flex h-9 items-center justify-center bg-slate-900 px-3.5 text-white transition hover:bg-slate-800"
-            >
-              <Search className="h-4 w-4" />
-            </button>
-          </form>
+          <nav className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "rounded-lg px-3 py-1.5 text-xs font-medium transition",
+                    active
+                      ? "bg-white/[0.08] text-white"
+                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
 
-        <nav className="hidden items-center gap-5 text-sm font-medium text-slate-700 md:flex">
-          <Link href="/explore" className="transition hover:text-emerald-600">
-            Explore
-          </Link>
-          <Link
-            href="/become-a-seller"
-            className="transition hover:text-emerald-600"
+        {/* Right utilities */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Notifications dropdown */}
+          <DropdownMenu
+            trigger={() => (
+              <button
+                type="button"
+                aria-label="Notifications"
+                className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#14161d] text-zinc-300 transition hover:border-white/20 hover:text-white"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#FFD000]" />
+                )}
+              </button>
+            )}
+            menuClassName="w-80 p-2"
           >
-            Become a Seller
-          </Link>
-          <Link href="/login" className="transition hover:text-emerald-600">
-            Sign in
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-md border border-emerald-600 px-4 py-1.5 font-semibold text-emerald-600 transition hover:bg-emerald-600 hover:text-white"
+            {(close) => (
+              <div>
+                <div className="flex items-center justify-between border-b border-white/[0.07] px-2 pb-2">
+                  <span className="text-xs font-semibold text-white">
+                    Notifications
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      markAllNotificationsRead();
+                      pushToast("All notifications marked as read", undefined, "info");
+                    }}
+                    className="text-[11px] font-medium text-[#FFD000] hover:underline"
+                  >
+                    Mark all read
+                  </button>
+                </div>
+                <div className="mt-1.5 space-y-1">
+                  {notifications.map((notif) => (
+                    <div
+                      key={notif.id}
+                      onClick={close}
+                      className={cn(
+                        "cursor-pointer rounded-lg p-2.5 transition hover:bg-white/[0.05]",
+                        !notif.read && "bg-purple-500/[0.06]",
+                      )}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-zinc-100">
+                          {notif.title}
+                        </span>
+                        <span className="text-[10px] text-zinc-500">
+                          {notif.timeAgo}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400">
+                        {notif.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </DropdownMenu>
+
+          {/* Settings icon */}
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            aria-label="Workspace settings"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#14161d] text-zinc-300 transition hover:border-white/20 hover:text-white"
           >
-            Join
-          </Link>
-        </nav>
+            <Settings className="h-4 w-4" />
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-md p-2 text-slate-700 hover:bg-slate-100 md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Category strip */}
-      <div className="hidden border-t border-slate-100 bg-white md:block">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-x-auto px-4 py-2.5 text-sm text-slate-600 sm:px-6 lg:px-8">
-          {NAV_CATEGORIES.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap transition hover:text-slate-900"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <form
-            onSubmit={handleSearch}
-            className="mb-4 flex items-center overflow-hidden rounded-md border border-slate-300"
+          {/* Theme Switcher (Dark by default / Light) */}
+          <div
+            role="group"
+            aria-label="Theme mode"
+            className="flex items-center rounded-lg border border-white/[0.08] bg-[#14161d] p-0.5"
           >
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search services..."
-              className="w-full px-3 py-2 text-sm text-slate-900 focus:outline-none"
-            />
             <button
-              type="submit"
-              aria-label="Search services"
-              className="bg-slate-900 px-3 py-2.5 text-white"
+              type="button"
+              onClick={() => setTheme("dark")}
+              aria-pressed={theme === "dark"}
+              title="Dark mode"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition",
+                theme === "dark"
+                  ? "bg-[#FFD000] text-zinc-950 font-semibold"
+                  : "text-zinc-400 hover:text-white",
+              )}
             >
-              <Search className="h-4 w-4" />
+              <Moon className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Dark</span>
             </button>
-          </form>
-          <div className="flex flex-col gap-3 text-sm font-medium text-slate-700">
-            <Link href="/explore" onClick={() => setMobileOpen(false)}>
-              Explore Marketplace
-            </Link>
-            <Link href="/become-a-seller" onClick={() => setMobileOpen(false)}>
-              Become a Seller
-            </Link>
-            <Link href="/login" onClick={() => setMobileOpen(false)}>
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex w-fit rounded-md bg-emerald-600 px-4 py-2 font-semibold text-white"
+            <button
+              type="button"
+              onClick={() => setTheme("light")}
+              aria-pressed={theme === "light"}
+              title="Light mode"
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition",
+                theme === "light"
+                  ? "bg-[#FFD000] text-zinc-950 font-semibold"
+                  : "text-zinc-400 hover:text-white",
+              )}
             >
-              Join
-            </Link>
+              <Sun className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Light</span>
+            </button>
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#14161d] text-zinc-200 lg:hidden"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Nav Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-white/[0.07] bg-[#0e1015] px-4 py-3 lg:hidden">
+          <nav className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition",
+                    active
+                      ? "bg-[#FFD000]/12 text-[#FFD000]"
+                      : "text-zinc-300 hover:bg-white/[0.05] hover:text-white",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+            <Link
+              href="/advanced"
+              onClick={() => setMobileOpen(false)}
+              className={cn(
+                "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition",
+                pathname === "/advanced"
+                  ? "bg-purple-500/15 text-purple-300"
+                  : "text-zinc-300 hover:bg-white/[0.05] hover:text-white",
+              )}
+            >
+              <Sliders className="h-4 w-4" />
+              <span>Advanced Mode</span>
+            </Link>
+          </nav>
         </div>
       )}
     </header>

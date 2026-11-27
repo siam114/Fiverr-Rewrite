@@ -1,7 +1,22 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
+  --background: #08090c;
+  --surface: #111318;
+  --surface-elevated: #171920;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --foreground: #f4f4f5;
+  --accent-yellow: #ffd000;
+  --accent-purple: #a855f7;
+}
+
+html.light {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.1);
   --foreground: #0f172a;
 }
 
@@ -12,8 +27,143 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Light mode clean surface & contrast mapping */
+html.light .bg-\[\#08090c\] {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-\[\#0b0c10\]\/90 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html.light .bg-\[\#0e1015\],
+html.light .bg-\[\#111318\],
+html.light .bg-\[\#12141a\],
+html.light .bg-\[\#14161d\],
+html.light .bg-\[\#14161d\]\/95,
+html.light .bg-\[\#14161e\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+html.light .bg-\[\#161820\],
+html.light .bg-\[\#161822\],
+html.light .bg-\[\#171922\],
+html.light .bg-\[\#171a22\],
+html.light .bg-\[\#151821\],
+html.light .bg-\[\#0b0d11\],
+html.light .bg-\[\#0c0e13\],
+html.light .bg-\[\#0f1118\],
+html.light .bg-\[\#12141e\] {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-black\/35,
+html.light .bg-black\/30 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html.light [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+
+html.light .text-white,
+html.light .text-zinc-100,
+html.light .text-zinc-200 {
+  color: #0f172a !important;
+}
+
+html.light .text-zinc-300 {
+  color: #334155 !important;
+}
+
+html.light .text-zinc-400 {
+  color: #475569 !important;
+}
+
+html.light .text-zinc-500 {
+  color: #64748b !important;
+}
+
+html.light .placeholder\:text-zinc-600::placeholder,
+html.light .placeholder\:text-zinc-500::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Keep dark text on yellow buttons & keep yellow text readable on light surfaces */
+html.light .text-\[\#FFD000\] {
+  color: #9a6700 !important;
+}
+
+html.light .bg-\[\#FFD000\],
+html.light .bg-\[\#FFD000\] * {
+  color: #09090b !important;
+}
+
+html.light .text-purple-300,
+html.light .text-purple-200 {
+  color: #7e22ce !important;
+}
+
+html.light .text-emerald-300 {
+  color: #047857 !important;
+}
+
+html.light .text-rose-300 {
+  color: #be123c !important;
+}
+
+html.light .bg-white\/\[0\.08\],
+html.light .bg-white\/\[0\.015\],
+html.light .bg-white\/\[0\.02\] {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+
+html.light .hover\:bg-white\/\[0\.04\]:hover,
+html.light .hover\:bg-white\/\[0\.05\]:hover,
+html.light .hover\:bg-white\/\[0\.06\]:hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0c10;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
 }
