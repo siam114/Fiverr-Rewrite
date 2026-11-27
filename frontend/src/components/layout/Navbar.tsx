@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  Bell,
   History,
   HelpCircle,
   LayoutDashboard,
@@ -16,7 +15,6 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import { useRewriter } from "@/context/RewriterContext";
 import { cn } from "@/lib/utils";
 
@@ -30,15 +28,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const {
-    notifications,
-    unreadCount,
-    markAllNotificationsRead,
-    setSettingsOpen,
-    pushToast,
-    theme,
-    toggleTheme,
-  } = useRewriter();
+  const { setSettingsOpen, theme, toggleTheme } = useRewriter();
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0b0c10]/90 backdrop-blur-md">
@@ -78,67 +68,6 @@ export function Navbar() {
 
         {/* Right utilities */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Notifications dropdown */}
-          <DropdownMenu
-            trigger={() => (
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-[#14161d] text-zinc-300 transition hover:border-white/20 hover:text-white"
-              >
-                <Bell className="h-4 w-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#FFD000]" />
-                )}
-              </button>
-            )}
-            menuClassName="w-80 p-2"
-          >
-            {(close) => (
-              <div>
-                <div className="flex items-center justify-between border-b border-white/[0.07] px-2 pb-2">
-                  <span className="text-xs font-semibold text-white">
-                    Notifications
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      markAllNotificationsRead();
-                      pushToast("All notifications marked as read", undefined, "info");
-                    }}
-                    className="text-[11px] font-medium text-[#FFD000] hover:underline"
-                  >
-                    Mark all read
-                  </button>
-                </div>
-                <div className="mt-1.5 space-y-1">
-                  {notifications.map((notif) => (
-                    <div
-                      key={notif.id}
-                      onClick={close}
-                      className={cn(
-                        "cursor-pointer rounded-lg p-2.5 transition hover:bg-white/[0.05]",
-                        !notif.read && "bg-purple-500/[0.06]",
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-zinc-100">
-                          {notif.title}
-                        </span>
-                        <span className="text-[10px] text-zinc-500">
-                          {notif.timeAgo}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-400">
-                        {notif.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </DropdownMenu>
-
           {/* Settings icon */}
           <button
             type="button"

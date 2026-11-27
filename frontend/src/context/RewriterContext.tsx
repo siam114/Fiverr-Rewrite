@@ -24,7 +24,7 @@ const STORAGE_KEYS = {
   history: "fiverr_rewriter_history_v1",
   preferences: "fiverr_rewriter_prefs_v1",
   customWords: "fiverr_rewriter_custom_words_v1",
-  theme: "fiverr_rewriter_theme_v1",
+  theme: "fiverr_rewriter_theme_v2",
 };
 
 export type ThemeMode = "dark" | "light";
