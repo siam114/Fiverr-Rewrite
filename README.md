@@ -15,35 +15,62 @@ A dark-first, responsive web application built for Fiverr freelancers to **detec
 - **Help Center (`/help`)**: Fiverr safe-communication guidelines and FAQs.
 - **Dark & Light Mode**: Defaults to **Dark** mode with a navbar pill toggle switch to switch between Dark and Light themes cleanly across all viewports (`320px` mobile up to `1600px+` desktop).
 
+## Built-in Restricted Words (63 Words)
+
+By default, every matched word is converted using an apostrophe (`'`), preserving the original letter casing (for example, `Payment` → `Pay'ment`). You can also switch the separator to `-` or `.`, or add your own custom words directly from the UI.
+
+### Payment & Money (28)
+
+| Word | Converted | Word | Converted |
+| --- | --- | --- | --- |
+| `payment` | `pay'ment` | `payments` | `pay'ments` |
+| `pay` | `p'ay` | `paid` | `pa'id` |
+| `paying` | `pay'ing` | `paypal` | `pay'pal` |
+| `payoneer` | `payo'neer` | `money` | `mon'ey` |
+| `dollar` | `dol'lar` | `dollars` | `dol'lars` |
+| `invoice` | `in'voice` | `bank` | `ba'nk` |
+| `cash` | `ca'sh` | `refund` | `re'fund` |
+| `tip` | `t'ip` | `tips` | `ti'ps` |
+| `stripe` | `str'ipe` | `wise` | `wi'se` |
+| `skrill` | `skr'ill` | `cashapp` | `cash'app` |
+| `venmo` | `ven'mo` | `zelle` | `zel'le` |
+| `bkash` | `b'kash` | `nagad` | `na'gad` |
+| `binance` | `bin'ance` | `bitcoin` | `bit'coin` |
+| `crypto` | `cryp'to` | `usdt` | `us'dt` |
+
+### Off-Platform Contact & Social (28)
+
+| Word | Converted | Word | Converted |
+| --- | --- | --- | --- |
+| `email` | `e'mail` | `emails` | `e'mails` |
+| `gmail` | `g'mail` | `yahoo` | `ya'hoo` |
+| `outlook` | `out'look` | `hotmail` | `hot'mail` |
+| `whatsapp` | `whats'app` | `telegram` | `tele'gram` |
+| `skype` | `sky'pe` | `zoom` | `zo'om` |
+| `meet` | `me'et` | `teams` | `te'ams` |
+| `slack` | `sla'ck` | `discord` | `dis'cord` |
+| `facebook` | `face'book` | `instagram` | `insta'gram` |
+| `linkedin` | `linked'in` | `twitter` | `twit'ter` |
+| `youtube` | `you'tube` | `tiktok` | `tik'tok` |
+| `snapchat` | `snap'chat` | `phone` | `pho'ne` |
+| `mobile` | `mob'ile` | `number` | `num'ber` |
+| `contact` | `con'tact` | `outside` | `out'side` |
+| `call` | `ca'll` | `calling` | `cal'ling` |
+
+### Reviews & Ratings (7)
+
+| Word | Converted | Word | Converted |
+| --- | --- | --- | --- |
+| `review` | `re'view` | `reviews` | `re'views` |
+| `rating` | `ra'ting` | `ratings` | `ra'tings` |
+| `feedback` | `feed'back` | `star` | `st'ar` |
+| `stars` | `st'ars` | | |
+
 ## Tech Stack
 
 - **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **UI & Styling**: React 19, Tailwind CSS v4, Lucide React
-
-## Project Structure
-
-```text
-Fiverr Rewrite/
-├── README.md
-└── frontend/
-    ├── package.json
-    └── src/
-        ├── app/
-        │   ├── page.tsx          # Main Restricted Word Checker workspace
-        │   ├── generator/        # AI Text Generator page
-        │   ├── advanced/         # Advanced Mode page
-        │   ├── history/          # Rewrite & check history page
-        │   └── help/             # Help Center & guidelines page
-        ├── components/
-        │   ├── layout/           # Navbar, Sidebar, AppShell
-        │   ├── rewriter/         # MessageEditor, RewriteResultPanel, SettingsPanel, Modals
-        │   └── ui/               # Toast, Modal, DropdownMenu, EmptyState, LoadingSkeleton
-        ├── context/              # RewriterContext (state, theme, localStorage persistence)
-        ├── data/                 # Sample conversations, presets, FAQs
-        ├── lib/                  # Restricted word dictionary, rewrite engine, helpers
-        └── types/                # TypeScript interfaces
-```
 
 ## Getting Started
 
