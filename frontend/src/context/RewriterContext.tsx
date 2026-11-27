@@ -82,6 +82,7 @@ export function RewriterProvider({ children }: { children: ReactNode }) {
 
   const applyThemeClass = useCallback((nextTheme: ThemeMode) => {
     const root = document.documentElement;
+    root.dataset.theme = nextTheme;
     root.classList.toggle("dark", nextTheme === "dark");
     root.classList.toggle("light", nextTheme === "light");
     root.style.colorScheme = nextTheme;
@@ -137,6 +138,11 @@ export function RewriterProvider({ children }: { children: ReactNode }) {
     (nextTheme: ThemeMode) => {
       setThemeState(nextTheme);
       applyThemeClass(nextTheme);
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+      } catch {
+        // Ignore storage write errors.
+      }
     },
     [applyThemeClass],
   );
@@ -145,6 +151,11 @@ export function RewriterProvider({ children }: { children: ReactNode }) {
     setThemeState((prev) => {
       const next: ThemeMode = prev === "dark" ? "light" : "dark";
       applyThemeClass(next);
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, next);
+      } catch {
+        // Ignore storage write errors.
+      }
       return next;
     });
   }, [applyThemeClass]);

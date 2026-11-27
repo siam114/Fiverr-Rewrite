@@ -37,7 +37,7 @@ export function Navbar() {
     setSettingsOpen,
     pushToast,
     theme,
-    setTheme,
+    toggleTheme,
   } = useRewriter();
 
   return (
@@ -149,43 +149,56 @@ export function Navbar() {
             <Settings className="h-4 w-4" />
           </button>
 
-          {/* Theme Switcher (Dark by default / Light) */}
-          <div
-            role="group"
-            aria-label="Theme mode"
-            className="flex items-center rounded-lg border border-white/[0.08] bg-[#14161d] p-0.5"
+          {/* Sliding Pill Switch (Dark by default / Light) */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={theme === "light"}
+            aria-label={
+              theme === "dark"
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+            }
+            title={
+              theme === "dark"
+                ? "Dark mode active (click for Light)"
+                : "Light mode active (click for Dark)"
+            }
+            onClick={toggleTheme}
+            className={cn(
+              "relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full border p-1 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD000]/70",
+              theme === "light"
+                ? "border-slate-300 bg-slate-200"
+                : "border-white/15 bg-[#161822]",
+            )}
           >
-            <button
-              type="button"
-              onClick={() => setTheme("dark")}
-              aria-pressed={theme === "dark"}
-              title="Dark mode"
+            <Moon
               className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition",
-                theme === "dark"
-                  ? "bg-[#FFD000] text-zinc-950 font-semibold"
-                  : "text-zinc-400 hover:text-white",
+                "pointer-events-none absolute left-1.5 h-3.5 w-3.5 transition-opacity",
+                theme === "dark" ? "opacity-0" : "text-slate-500 opacity-70",
               )}
-            >
-              <Moon className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Dark</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme("light")}
-              aria-pressed={theme === "light"}
-              title="Light mode"
+            />
+            <Sun
               className={cn(
-                "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition",
+                "pointer-events-none absolute right-1.5 h-3.5 w-3.5 transition-opacity",
+                theme === "light" ? "opacity-0" : "text-zinc-400 opacity-75",
+              )}
+            />
+            <span
+              className={cn(
+                "flex h-6 w-6 items-center justify-center rounded-full shadow-sm transition-transform duration-200",
                 theme === "light"
-                  ? "bg-[#FFD000] text-zinc-950 font-semibold"
-                  : "text-zinc-400 hover:text-white",
+                  ? "translate-x-6 bg-[#FFD000] text-zinc-950"
+                  : "translate-x-0 bg-[#FFD000] text-zinc-950",
               )}
             >
-              <Sun className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Light</span>
-            </button>
-          </div>
+              {theme === "light" ? (
+                <Sun className="h-3.5 w-3.5" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" />
+              )}
+            </span>
+          </button>
 
           {/* Mobile Menu Toggle */}
           <button

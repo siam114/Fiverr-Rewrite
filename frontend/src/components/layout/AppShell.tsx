@@ -9,6 +9,7 @@ import { Modal } from "@/components/ui/Modal";
 import { ToastContainer } from "@/components/ui/Toast";
 import { RewriterProvider, useRewriter } from "@/context/RewriterContext";
 import { WRITING_STYLES } from "@/data/rewriter-data";
+import { cn } from "@/lib/utils";
 import type { RestrictedMaskStyle, WritingStyleOption } from "@/types/rewriter";
 
 function GlobalModals() {
@@ -133,23 +134,46 @@ function GlobalModals() {
   );
 }
 
+function ShellFrame({ children }: { children: ReactNode }) {
+  const { theme } = useRewriter();
+
+  return (
+    <div
+      data-theme={theme}
+      className={cn(
+        "relative flex min-h-full flex-col transition-colors duration-200",
+        theme === "light"
+          ? "theme-light bg-[#f8fafc] text-slate-900"
+          : "theme-dark bg-[#08090c] text-zinc-100",
+      )}
+    >
+      {/* Subtle ambient SaaS background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[420px] overflow-hidden"
+      >
+        <div
+          className={cn(
+            "mx-auto h-full max-w-6xl",
+            theme === "light"
+              ? "bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.08),transparent_55%),radial-gradient(ellipse_at_top_right,rgba(255,208,0,0.12),transparent_50%)]"
+              : "bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.11),transparent_55%),radial-gradient(ellipse_at_top_right,rgba(255,208,0,0.08),transparent_50%)]",
+          )}
+        />
+      </div>
+
+      <Navbar />
+      <main className="relative z-10 flex-1">{children}</main>
+      <GlobalModals />
+      <ToastContainer />
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <RewriterProvider>
-      <div className="relative flex min-h-full flex-col bg-[#08090c] text-zinc-100">
-        {/* Subtle ambient SaaS background glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[420px] overflow-hidden"
-        >
-          <div className="mx-auto h-full max-w-6xl bg-[radial-gradient(ellipse_at_top_left,rgba(168,85,247,0.11),transparent_55%),radial-gradient(ellipse_at_top_right,rgba(255,208,0,0.08),transparent_50%)]" />
-        </div>
-
-        <Navbar />
-        <main className="relative z-10 flex-1">{children}</main>
-        <GlobalModals />
-        <ToastContainer />
-      </div>
+      <ShellFrame>{children}</ShellFrame>
     </RewriterProvider>
   );
 }
