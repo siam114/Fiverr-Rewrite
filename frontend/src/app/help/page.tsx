@@ -23,7 +23,7 @@ export default function HelpCenterPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
+    <div className="mx-auto w-full max-w-[1600px] px-3.5 py-5 sm:px-6 sm:py-7 lg:px-10 xl:px-12">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
         <div className="min-w-0 lg:col-span-3">
           <Sidebar

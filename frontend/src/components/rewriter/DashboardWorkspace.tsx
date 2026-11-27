@@ -243,18 +243,18 @@ export function DashboardWorkspace() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
+    <div className="mx-auto w-full max-w-[1600px] px-3.5 py-5 sm:px-6 sm:py-7 lg:px-10 xl:px-12">
       {/* Hero Section */}
-      <section className="mb-5 flex flex-col justify-between gap-4 sm:mb-6 lg:flex-row lg:items-end lg:gap-5">
+      <section className="mb-5 flex flex-col justify-between gap-4 sm:mb-6 lg:flex-row lg:items-end lg:gap-6">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD000]/30 bg-[#FFD000]/10 px-3 py-1 text-[11px] font-medium text-[#FFD000] sm:text-xs">
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Fiverr Restricted Word Checker</span>
           </div>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl xl:text-4xl">
             Rewrite Fiverr Messages Without Risk
           </h1>
-          <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm lg:text-base">
+          <p className="mt-2 text-xs leading-relaxed text-zinc-400 sm:text-sm xl:text-base">
             Paste your client SMS on the left. Restricted words like{" "}
             <span className="text-zinc-200">payment</span>,{" "}
             <span className="text-zinc-200">email</span>, or{" "}
@@ -321,9 +321,28 @@ export function DashboardWorkspace() {
         </div>
       </section>
 
+      {/* Subtle 3-step workflow bar */}
+      <div className="mb-4 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-[#111318]/80 px-4 py-2 text-[11px] text-zinc-400 sm:flex">
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            <strong className="text-[#FFD000]">1.</strong> Paste Fiverr SMS
+          </span>
+          <span className="text-zinc-600">→</span>
+          <span>
+            <strong className="text-[#FFD000]">2.</strong> Restricted words
+            auto-masked
+          </span>
+          <span className="text-zinc-600">→</span>
+          <span>
+            <strong className="text-[#FFD000]">3.</strong> Copy &amp; reply safely
+          </span>
+        </div>
+        <span className="text-zinc-500">Shortcut: Ctrl / Cmd + Enter</span>
+      </div>
+
       {/* Main Two-Panel Checker Workspace */}
       <section aria-label="Fiverr Restricted Word Checker" className="relative">
-        <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-3 sm:gap-4 lg:grid-cols-2 lg:gap-6">
           <MessageEditor
             value={originalText}
             onChange={(next) => {
@@ -335,6 +354,7 @@ export function DashboardWorkspace() {
             maskStyle={settings.maskStyle}
             enabledCategories={enabledCategories}
             onSelectSample={handleSelectSample}
+            onSubmitShortcut={handlePrimaryCheckAndCopy}
             onClear={() => {
               setAiOutputText("");
               setManualCheckedText("");

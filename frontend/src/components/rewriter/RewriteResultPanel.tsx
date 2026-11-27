@@ -44,7 +44,7 @@ export function RewriteResultPanel({
   onRegenerate,
   canRegenerate = false,
   title = "Safe Checked Message",
-  minHeightClass = "min-h-[160px] sm:min-h-[220px] lg:min-h-[290px]",
+  minHeightClass = "min-h-[170px] sm:min-h-[220px] lg:min-h-[280px] 2xl:min-h-[320px]",
 }: RewriteResultPanelProps) {
   const { pushToast, preferences, customWords } = useRewriter();
   const [copied, setCopied] = useState(false);
@@ -88,9 +88,9 @@ export function RewriteResultPanel({
   const wordCount = countWords(value);
 
   return (
-    <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111318] shadow-xl">
+    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111318] shadow-xl">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-3 py-2.5 sm:px-4 sm:py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-3.5 py-2.5 sm:px-4 sm:py-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
           <h2 className="text-xs font-semibold text-white sm:text-sm">{title}</h2>

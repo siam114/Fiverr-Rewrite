@@ -164,6 +164,15 @@ function ShellFrame({ children }: { children: ReactNode }) {
 
       <Navbar />
       <main className="relative z-10 flex-1">{children}</main>
+      <footer className="relative z-10 border-t border-white/[0.07] py-4">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-2 px-3.5 text-center text-[11px] text-zinc-500 sm:flex-row sm:px-6 sm:text-left lg:px-10 xl:px-12">
+          <p>
+            Fiverr Rewriter — Client-safe restricted word checker &amp; message
+            helper.
+          </p>
+          <p>Press Ctrl+Enter in the editor to check &amp; copy instantly.</p>
+        </div>
+      </footer>
       <GlobalModals />
       <ToastContainer />
     </div>

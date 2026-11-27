@@ -55,7 +55,7 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-3 py-5 sm:px-6 sm:py-8 lg:px-8 2xl:max-w-[1600px]">
+    <div className="mx-auto w-full max-w-[1600px] px-3.5 py-5 sm:px-6 sm:py-7 lg:px-10 xl:px-12">
       <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -160,7 +160,7 @@ export default function HistoryPage() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex w-full flex-wrap items-center justify-end gap-1.5 sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setSelectedItem(item)}
