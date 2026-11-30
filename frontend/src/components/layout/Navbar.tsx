@@ -37,12 +37,19 @@ export function Navbar() {
         <div className="flex min-w-0 items-center gap-4 lg:gap-7">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2 text-sm font-bold tracking-tight text-white sm:gap-2.5 sm:text-base"
+            className="flex min-w-0 items-center gap-2 sm:gap-2.5"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFD000] text-xs font-black text-zinc-950 shadow-sm sm:text-sm">
               FR
             </span>
-            <span className="truncate">Fiverr Rewriter</span>
+            <div className="flex min-w-0 flex-col leading-tight">
+              <span className="truncate text-sm font-bold tracking-tight text-white sm:text-base">
+                Fiverr Rewriter
+              </span>
+              <span className="truncate text-[10px] font-medium text-zinc-400">
+                by Siam
+              </span>
+            </div>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">

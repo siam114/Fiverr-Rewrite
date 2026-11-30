@@ -249,7 +249,7 @@ export function DashboardWorkspace() {
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD000]/30 bg-[#FFD000]/10 px-3 py-1 text-[11px] font-medium text-[#FFD000] sm:text-xs">
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Fiverr Restricted Word Checker</span>
+            <span>Fiverr Restricted Word Checker by Siam</span>
           </div>
           <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl xl:text-4xl">
             Rewrite Fiverr Messages Without Risk

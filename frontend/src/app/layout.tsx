@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Fiverr Rewriter — Restricted Word Checker & Safe Message Converter",
-    template: "%s | Fiverr Rewriter",
+    default: "Fiverr Restricted Word Checker by Siam",
+    template: "%s | Fiverr Rewriter by Siam",
   },
   description:
-    "Detect and convert Fiverr restricted words (like payment to pay'ment) so you can copy and reply safely to clients.",
+    "Fiverr Restricted Word Checker by Siam — Detect and convert Fiverr restricted words (like payment to pay'ment) so you can copy and reply safely to clients.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

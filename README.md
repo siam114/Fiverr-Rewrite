@@ -1,6 +1,6 @@
-# Fiverr Rewriter
+# Fiverr Restricted Word Checker by Siam
 
-A dark-first, responsive web application built for Fiverr freelancers to **detect and convert Fiverr restricted words** (such as `payment` → `pay'ment`, `email` → `e'mail`, `whatsapp` → `whats'app`, `review` → `re'view`) and safely prepare client replies for instant copying.
+Built by **Siam** — a dark-first, responsive web application for Fiverr freelancers to **detect and convert Fiverr restricted words** (such as `payment` → `pay'ment`, `email` → `e'mail`, `whatsapp` → `whats'app`, `review` → `re'view`) and safely prepare client replies for instant copying.
 
 ## Key Features
 
