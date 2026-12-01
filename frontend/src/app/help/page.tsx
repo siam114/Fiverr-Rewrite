@@ -51,7 +51,7 @@ export default function HelpCenterPage() {
 
           {/* Best Practices Cards */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-4 sm:p-5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
                 <ShieldCheck className="h-4 w-4" />
               </div>
@@ -65,7 +65,7 @@ export default function HelpCenterPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#111318] p-4 sm:p-5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FFD000]/15 text-[#FFD000]">
                 <Sparkles className="h-4 w-4" />
               </div>

@@ -218,7 +218,7 @@ export default function HistoryPage() {
             {Math.min(safePage * PAGE_SIZE, filtered.length)} of{" "}
             {filtered.length} entries
           </span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               disabled={safePage <= 1}
@@ -276,7 +276,7 @@ export default function HistoryPage() {
               <span className="mb-1.5 block text-[11px] font-semibold text-zinc-400">
                 Original Message
               </span>
-              <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-300">
+              <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-relaxed text-zinc-300">
                 {selectedItem.original}
               </p>
             </div>
@@ -284,7 +284,7 @@ export default function HistoryPage() {
               <span className="mb-1.5 block text-[11px] font-semibold text-purple-300">
                 Rewritten Message
               </span>
-              <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-100">
+              <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-relaxed text-zinc-100">
                 {selectedItem.rewritten}
               </p>
             </div>

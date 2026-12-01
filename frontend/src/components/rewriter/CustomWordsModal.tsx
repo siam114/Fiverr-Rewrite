@@ -37,17 +37,17 @@ export function CustomWordsModal() {
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-5">
-        <form onSubmit={handleAdd} className="flex gap-2">
+        <form onSubmit={handleAdd} className="flex flex-col gap-2 sm:flex-row">
           <input
             type="text"
             value={newWord}
             onChange={(e) => setNewWord(e.target.value)}
             placeholder="Add a word (e.g., telegram, invoice, skype)..."
-            className="flex-1 rounded-xl border border-white/[0.09] bg-[#0b0d11] px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFD000]/60 focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-white/[0.09] bg-[#0b0d11] px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#FFD000]/60 focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#FFD000] px-4 py-2 text-xs font-bold text-zinc-950 transition hover:bg-[#f5c800]"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#FFD000] px-4 py-2 text-xs font-bold text-zinc-950 transition hover:bg-[#f5c800]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Word</span>

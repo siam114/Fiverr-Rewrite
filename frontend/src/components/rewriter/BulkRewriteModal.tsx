@@ -106,12 +106,12 @@ export function BulkRewriteModal() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="button"
             onClick={handleBulkRewrite}
             disabled={processing}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FFD000] px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-[#f5c800] disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFD000] px-4 py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-[#f5c800] disabled:opacity-60 sm:w-auto sm:py-2"
           >
             <Layers className="h-3.5 w-3.5" />
             <span>{processing ? "Rewriting batch..." : "Rewrite Batch"}</span>
@@ -121,7 +121,7 @@ export function BulkRewriteModal() {
             <button
               type="button"
               onClick={handleCopyAll}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#171922] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-white/20"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-[#171922] px-3 py-2 text-xs font-medium text-zinc-200 hover:border-white/20 sm:w-auto sm:py-1.5"
             >
               <Copy className="h-3.5 w-3.5" />
               <span>Copy All ({results.length})</span>
@@ -152,7 +152,7 @@ export function BulkRewriteModal() {
                     Copy
                   </button>
                 </div>
-                <p className="whitespace-pre-wrap text-xs leading-relaxed text-zinc-200">
+                <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-xs leading-relaxed text-zinc-200">
                   {item.rewritten}
                 </p>
               </div>

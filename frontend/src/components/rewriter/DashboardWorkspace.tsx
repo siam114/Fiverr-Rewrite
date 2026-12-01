@@ -245,7 +245,7 @@ export function DashboardWorkspace() {
   return (
     <div className="mx-auto w-full max-w-[1600px] px-3.5 py-5 sm:px-6 sm:py-7 lg:px-10 xl:px-12">
       {/* Hero Section */}
-      <section className="mb-5 flex flex-col justify-between gap-4 sm:mb-6 lg:flex-row lg:items-end lg:gap-6">
+      <section className="mb-5 flex flex-col justify-between gap-4 sm:mb-6 xl:flex-row xl:items-end xl:gap-6">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD000]/30 bg-[#FFD000]/10 px-3 py-1 text-[11px] font-medium text-[#FFD000] sm:text-xs">
             <ShieldCheck className="h-3.5 w-3.5" />

@@ -73,7 +73,7 @@ export function SettingsPanel({
   }
 
   return (
-    <section className="rounded-2xl border border-white/[0.08] bg-[#111318] p-5">
+    <section className="rounded-2xl border border-white/[0.08] bg-[#111318] p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
         <div className="flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4 text-purple-400" />
@@ -116,7 +116,7 @@ export function SettingsPanel({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] font-medium text-zinc-400">Format:</span>
           {MASK_OPTIONS.map((opt) => (
             <button

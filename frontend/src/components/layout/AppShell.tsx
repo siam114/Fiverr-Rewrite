@@ -141,7 +141,7 @@ function ShellFrame({ children }: { children: ReactNode }) {
     <div
       data-theme={theme}
       className={cn(
-        "relative flex min-h-full flex-col transition-colors duration-200",
+        "relative flex min-h-dvh flex-col transition-colors duration-200",
         theme === "light"
           ? "theme-light bg-[#f8fafc] text-slate-900"
           : "theme-dark bg-[#08090c] text-zinc-100",

@@ -100,7 +100,7 @@ export function MessageEditor({
           </h2>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
           <button
             type="button"
             onClick={() => setCustomWordsOpen(true)}
