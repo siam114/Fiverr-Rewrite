@@ -15,6 +15,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useRewriter } from "@/context/RewriterContext";
 import { cn } from "@/lib/utils";
 
@@ -76,6 +77,13 @@ export function Navbar() {
 
         {/* Right utilities */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          {/* Desktop-only social links */}
+          <SocialLinks className="hidden lg:flex" />
+          <span
+            aria-hidden="true"
+            className="hidden h-5 w-px bg-white/[0.08] lg:block"
+          />
+
           {/* Settings icon */}
           <button
             type="button"

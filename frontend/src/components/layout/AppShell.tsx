@@ -6,6 +6,7 @@ import { BulkRewriteModal } from "@/components/rewriter/BulkRewriteModal";
 import { CustomWordsModal } from "@/components/rewriter/CustomWordsModal";
 import { ToneSelector } from "@/components/rewriter/ToneSelector";
 import { Modal } from "@/components/ui/Modal";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { ToastContainer } from "@/components/ui/Toast";
 import { RewriterProvider, useRewriter } from "@/context/RewriterContext";
 import { WRITING_STYLES } from "@/data/rewriter-data";
@@ -170,7 +171,10 @@ function ShellFrame({ children }: { children: ReactNode }) {
             Fiverr Restricted Word Checker by Siam — Client-safe restricted
             word converter &amp; message helper.
           </p>
-          <p>Press Ctrl+Enter in the editor to check &amp; copy instantly.</p>
+          <div className="flex items-center gap-4">
+            <p>Press Ctrl+Enter in the editor to check &amp; copy instantly.</p>
+            <SocialLinks size="sm" className="hidden lg:flex" />
+          </div>
         </div>
       </footer>
       <GlobalModals />
