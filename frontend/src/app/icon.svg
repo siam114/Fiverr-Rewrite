@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFD000" />
+  <path
+    fill="#09090B"
+    d="M14 19H30V24.5H20V29.5H28.5V35H20V45H14V19Z"
+  />
+  <path
+    fill="#09090B"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M33 19H43.5C47.8 19 50.5 21.6 50.5 26C50.5 29.4 48.5 31.8 45.2 32.7L51 45H44.4L39.3 33.5H39V45H33V19ZM39 24V29H42.6C44.2 29 45 28 45 26.5C45 25 44.2 24 42.6 24H39Z"
+  />
+</svg>
